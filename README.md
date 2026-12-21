@@ -3,6 +3,9 @@
 A lightweight Windows post-processing popup for **OrcaSlicer** (Klipper printers). After slicing, it reads the filament type from your G-code to retrieve your defaults and lets you pick your **Build Plate** (`BED_MESH_PROFILE`), **First Layer** bed temp, and **Other Layers** bed temp without maintaining duplicate filament profiles. The custom bed you choose will then be passed onto Klipper to select the correct bed mesh for your selected bed!!
 
 ## Setup
+**If you already have "Support multi bed types" enabled in your ORCA printer configuration, you can go ahead and disable it as it is not needed for this app.**
+
+<img width="660" height="305" alt="image" src="https://github.com/user-attachments/assets/c8cc8b70-42b4-4d40-a0f8-25834508621a" />
 
 1. Download **`bed_picker.exe`** and **`custom_beds.json`** from the [Releases page](https://github.com/lpaln/Bed_Picker/releases).
 2. Put both files together in the same folder (for example, `C:\Tools\BedSelector\`).
