@@ -79,7 +79,7 @@ pip install pyinstaller
 py -m PyInstaller --onefile --noconsole --clean bed\_picker.py
 ```
 
-This creates **`dist\bed_picker.exe`**. Keep `custom\_beds.json` in the same folder as the `.exe`.
+This creates **`dist\bed_picker.exe`**. Keep `custom_beds.json` in the same folder as the `.exe`.
 
 
 ## License
