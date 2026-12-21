@@ -46,6 +46,12 @@ Sample Configuration:
 }
 ```
 
+### Supported Default Filament Types
+
+OrcaSlicer reports the filament's base type in the G-code footer (`; filament_type = ...`). Using the base name in `custom_beds.json` will automatically match variants (like `-CF`, `-GF`, or `+`) via prefix matching:
+
+`PLA`, `PETG`, `ABS`, `ASA`, `TPU`, `PA`, `PC`, `PVA`, `BVOH`, `HIPS`, `PP`, `PET`, `PCTG`, `PE`, `POM`, `PVB`, `PPS`, `SBS`, `PHA`, `EVA`
+
 * **First & Other layer temps:** Use `{ "first": 75, "other": 70 }` to set separate defaults for layer 1 and subsequent layers.
 * **Single temp:** You can also use a single number (e.g., `"PLA": 60`), which applies to both fields.
 * **Filament matching:** Matches the filament type in the G-code footer (`; filament_type = ...`). If there is no exact match (e.g., `PA-CF`), it falls back to a prefix match (`PA`), or keeps the existing G-code temperature.
