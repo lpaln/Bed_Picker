@@ -1,28 +1,31 @@
 # Bed Selector for OrcaSlicer
 
-A lightweight Windows post-processing popup for **OrcaSlicer** (Klipper printers). After slicing, it reads the filament type from your G-code and lets you pick your **Build Plate** (`BED\_MESH\_PROFILE`), **First Layer** bed temp, and **Other Layers** bed temp without maintaining duplicate filament profiles.
+A lightweight Windows post-processing popup for **OrcaSlicer** (Klipper printers). After slicing, it reads the filament type from your G-code to retrieve your defaults and lets you pick your **Build Plate** (`BED_MESH_PROFILE`), **First Layer** bed temp, and **Other Layers** bed temp without maintaining duplicate filament profiles. The custom bed you choose will then be passed onto Klipper to select the correct bed mesh for your selected bed!!
 
 ## Setup
 
-1. Download **`bed\_picker.exe`** and **`custom\_beds.json`** from the Releases page.
-2. Put both files together in the same folder (for example, `C:\\Tools\\BedSelector\\`).
-3. Edit `custom\_beds.json` to match your Klipper bed mesh names and preferred temperatures (see below).
+1. Download **`bed_picker.exe`** and **`custom_beds.json`** from the [Releases page](https://github.com/lpaln/Bed_Picker/releases).
+2. Put both files together in the same folder (for example, `C:\Tools\BedSelector\`).
+3. Edit `custom_beds.json` to add your custom bed names and preferred default temperatures (see below). The names you choose **MUST** match the names of bed mesh profiles you created in Klipper.
 4. Open **OrcaSlicer**.
 5. Go to **Process** → **Others** → **Post-processing Scripts**.
-6. Paste the full path to `bed\_picker.exe`, wrapped in quotes:
+6. Enter the full path to `bed_picker.exe`, wrapped in quotes:
 
+Example:
 ```text
-   "C:\\Tools\\BedSelector\\bed\_picker.exe"
+   "C:\Tools\BedSelector\bed_picker.exe"
    ```
 
 7. Slice a model and export or send the G-code. The **Select Build Plate** window will pop up automatically.
 
-> You can also drag and drop any `.gcode` file directly onto `bed\_picker.exe` to run it manually.
+<img width="472" height="342" alt="image" src="https://github.com/user-attachments/assets/f58c7777-dc72-4650-acd6-688b2d666d49" />
 
-## Configuring Custom Beds (`custom\_beds.json`)
 
-Open `custom\_beds.json` in any text editor. Each bed name **must exactly match** the saved mesh profile name in your Klipper configuration (`BED\_MESH\_PROFILE LOAD=<name>`).
+## Configuring Custom Beds (`custom_beds.json`)
 
+Open `custom_beds.json` in any text editor. Each bed name **must exactly match** the saved mesh profile name in your Klipper configuration (`BED_MESH_PROFILE LOAD=<name>`).
+
+Sample Configuration:
 ```json
 {
   "beds": {
@@ -40,21 +43,21 @@ Open `custom\_beds.json` in any text editor. Each bed name **must exactly match*
 }
 ```
 
-* **First \& Other layer temps:** Use `{ "first": 75, "other": 70 }` to set separate defaults for layer 1 and subsequent layers.
+* **First & Other layer temps:** Use `{ "first": 75, "other": 70 }` to set separate defaults for layer 1 and subsequent layers.
 * **Single temp:** You can also use a single number (e.g., `"PLA": 60`), which applies to both fields.
-* **Filament matching:** Matches the filament type in the G-code footer (`; filament\_type = ...`). If there is no exact match (e.g., `PA-CF`), it falls back to a prefix match (`PA`), or keeps the existing G-code temperature.
+* **Filament matching:** Matches the filament type in the G-code footer (`; filament_type = ...`). If there is no exact match (e.g., `PA-CF`), it falls back to a prefix match (`PA`), or keeps the existing G-code temperature.
 * **Manual override:** You can edit either temperature box in the popup before clicking **Apply**.
 
 ## How It Modifies G-code
 
-* Updates `BED=<temp>` in `PRINT\_START` for the first layer.
-* Updates only the **first** non-zero `M140`/`M190` command after `PRINT\_START` for other layers (later changes in the file are left alone).
-* Inserts or replaces `BED\_MESH\_PROFILE LOAD=<plate>` directly below `PRINT\_START`.
+* Updates `BED=<temp>` in `PRINT_START` for the first layer.
+* Updates only the **first** non-zero `M140`\`M190` command after `PRINT_START` for other layers (later changes in the file are left alone).
+* Inserts or replaces `BED_MESH_PROFILE LOAD=<plate>` directly below `PRINT_START`.
 * Clicking **Cancel** or pressing `Esc` leaves the G-code untouched.
 
 ## Requirements
 
-* Your printer's start G-code in OrcaSlicer must include a `PRINT\_START` line with `BED=<temp>` (e.g., `PRINT\_START BED=\[bed\_temperature\_initial\_layer\_single]`).
+* Your printer's start G-code in OrcaSlicer must include a `PRINT_START` line with `BED=<temp>` (e.g., `PRINT_START BED=[bed_temperature_initial_layer_single]`).
 
 ## Building from Source (Optional)
 
@@ -65,7 +68,7 @@ pip install pyinstaller
 py -m PyInstaller --onefile --noconsole --clean bed\_picker.py
 ```
 
-This creates **`dist\\bed\_picker.exe`**. Keep `custom\_beds.json` in the same folder as the `.exe`.
+This creates **`dist\bed_picker.exe`**. Keep `custom\_beds.json` in the same folder as the `.exe`.
 
 
 
