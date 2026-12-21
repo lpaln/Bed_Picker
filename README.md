@@ -16,8 +16,9 @@ A lightweight Windows post-processing popup for **OrcaSlicer** (Klipper printers
 
 Example:
 ```text
-   "C:\Tools\BedSelector\bed_picker.exe"
+   ""C:\Bed_Picker\bed_picker.exe""
    ```
+<img width="632" height="411" alt="image" src="https://github.com/user-attachments/assets/0f5ecc35-2c0c-40d4-8d82-f9d6a29e616a" />
 
 7. Slice a model and export or send the G-code. The **Select Build Plate** window will pop up automatically.
 
@@ -61,7 +62,7 @@ OrcaSlicer reports the filament's base type in the G-code footer (`; filament_ty
 
 * Updates `BED=<temp>` in `PRINT_START` for the first layer.
 * Updates only the **first** non-zero `M140`\`M190` command after `PRINT_START` for other layers (later changes in the file are left alone).
-* Inserts or replaces `BED_MESH_PROFILE LOAD=<plate>` directly below `PRINT_START`.
+* Inserts or replaces `BED_MESH_PROFILE LOAD=<your_custom_plate_name>` directly below `PRINT_START`.
 * Clicking **Cancel** or pressing `Esc` leaves the G-code untouched.
 
 ## Requirements
@@ -80,12 +81,9 @@ py -m PyInstaller --onefile --noconsole --clean bed\_picker.py
 This creates **`dist\bed_picker.exe`**. Keep `custom\_beds.json` in the same folder as the `.exe`.
 
 
+## License
 
-\## License
-
-
-
-Licensed under the \[GNU General Public License v3.0](LICENSE).
+**Licensed under the \[GNU General Public License v3.0](LICENSE).**
 
 
 
