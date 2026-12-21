@@ -1,0 +1,14 @@
+{
+  "beds": {
+    "Carbon Fiber": {
+      "PLA": { "first": 60, "other": 55 },
+      "PETG": { "first": 75, "other": 70 },
+      "ABS": { "first": 100, "other": 100 }
+    },
+    "Textured PEI": {
+      "PLA": { "first": 60, "other": 60 },
+      "PETG": { "first": 80, "other": 75 },
+      "ABS": { "first": 105, "other": 100 }
+    }
+  }
+}
