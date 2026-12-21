@@ -16,9 +16,9 @@ A lightweight Windows post-processing popup for **OrcaSlicer** (Klipper printers
 
 Example:
 ```text
-   ""C:\Bed_Picker\bed_picker.exe""
+   ""C:\BedPicker\BedPicker.exe""
    ```
-<img width="632" height="411" alt="image" src="https://github.com/user-attachments/assets/0f5ecc35-2c0c-40d4-8d82-f9d6a29e616a" />
+<img width="452" height="277" alt="image" src="https://github.com/user-attachments/assets/6a9fb024-76ed-4e89-b368-61f6adaf7182" />
 
 7. Slice a model and export or send the G-code. The **Select Build Plate** window will pop up automatically.
 
